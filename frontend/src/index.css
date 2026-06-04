@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-brand-bg: #FAF7F2;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-primary: #2563EB;
+  --color-brand-success: #15803D;
+  --color-brand-accent: #EA580C;
+  --color-brand-text: #1E293B;
+  --color-brand-border: #E2E8F0;
+  
+  --color-brand-bg-dark: #0F172A;
+  --color-brand-surface-dark: #1E293B;
+  --color-brand-primary-dark: #3B82F6;
+  --color-brand-success-dark: #22C55E;
+  --color-brand-accent-dark: #F97316;
+  --color-brand-text-dark: #F8FAFC;
+  --color-brand-border-dark: #334155;
+}
+
+/* Base resets and styling */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-bg);
+  background-image: linear-gradient(rgba(250, 247, 242, 0.97), rgba(250, 247, 242, 0.97)), url('https://images.unsplash.com/photo-1586075010923-2dd45e9b2d4f?auto=format&fit=crop&q=80&w=1600');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--color-brand-text);
+  line-height: 1.5;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-image 0.2s ease;
+}
+
+html.dark body {
+  background-color: var(--color-brand-bg-dark);
+  background-image: linear-gradient(rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.96)), url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&q=80&w=1600');
+}
+
+/* Recharts Fix for global stylesheet leaks */
+.recharts-surface {
+  background-color: transparent !important;
+}
+.recharts-cartesian-grid-bg {
+  fill: transparent !important;
+}
+.recharts-default-tooltip {
+  background-color: var(--color-brand-surface) !important;
+  border-color: var(--color-brand-border) !important;
+}
+html.dark .recharts-default-tooltip {
+  background-color: var(--color-brand-surface-dark) !important;
+  border-color: var(--color-brand-border-dark) !important;
+}
+
+/* DayPicker overrides for light and dark modes */
+.rdp-day_selected,
+.rdp-day_selected:hover {
+  background-color: var(--color-brand-primary) !important;
+  color: #FFFFFF !important;
+}
+.rdp-day_today {
+  font-weight: bold;
+  color: var(--color-brand-accent) !important;
+}
+html.dark .rdp {
+  color: var(--color-brand-text-dark) !important;
+}
+html.dark .rdp-day {
+  color: var(--color-brand-text-dark) !important;
+}
+html.dark .rdp-day_selected,
+html.dark .rdp-day_selected:hover {
+  background-color: var(--color-brand-primary-dark) !important;
+  color: #FFFFFF !important;
+}
+html.dark .rdp-day_today {
+  color: var(--color-brand-accent-dark) !important;
+}
+html.dark .rdp-day:hover:not(.rdp-day_selected) {
+  background-color: var(--color-brand-border-dark) !important;
+  color: var(--color-brand-text-dark) !important;
+}
+html.dark .rdp-caption_label,
+html.dark .rdp-head_cell,
+html.dark .rdp-dropdown,
+html.dark .rdp-button {
+  color: var(--color-brand-text-dark) !important;
+}
+html.dark .rdp-button:hover:not(.rdp-day_selected) {
+  background-color: var(--color-brand-border-dark) !important;
+}
+html.dark .rdp-dropdown {
+  background-color: var(--color-brand-surface-dark) !important;
+  border-color: var(--color-brand-border-dark) !important;
+}
+
+/* Custom scrollbar for modern browsers */
+.scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 4px;
+}
+
+html.dark .scrollbar::-webkit-scrollbar-thumb {
+  background-color: #475569;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+@layer components {
+  .font-serif-title {
+    font-family: var(--font-serif);
+  }
+  
+  .input-box {
+    @apply w-full text-sm px-4 py-2.5 rounded-lg border bg-brand-surface border-brand-border text-brand-text placeholder-slate-400 outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary dark:bg-brand-surface-dark dark:border-brand-border-dark dark:text-brand-text-dark dark:focus:ring-brand-primary-dark/20 dark:focus:border-brand-primary-dark transition-all duration-150;
+  }
+
+  .btn-primary {
+    @apply w-full text-xs font-semibold uppercase tracking-wider text-white bg-brand-primary hover:bg-brand-primary/95 dark:bg-brand-primary-dark dark:hover:bg-brand-primary-dark/95 py-3 px-4 rounded-lg shadow-sm active:scale-[0.98] transition-all duration-150 cursor-pointer;
+  }
+
+  .btn-light {
+    @apply bg-brand-surface hover:bg-slate-50 text-slate-700 dark:bg-brand-surface-dark dark:hover:bg-slate-800 dark:text-slate-200 border border-brand-border dark:border-brand-border-dark shadow-none;
+  }
+
+  .icon-btn {
+    @apply text-slate-400 dark:text-slate-500 cursor-pointer hover:text-brand-accent dark:hover:text-brand-accent-dark transition-colors duration-150;
+  }
+
+  .btn-small {
+    @apply inline-flex items-center gap-1.5 text-xs font-medium bg-brand-surface border border-brand-border text-slate-600 hover:bg-slate-50 hover:text-slate-800 dark:bg-brand-surface-dark dark:border-brand-border-dark dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100 rounded-md px-3 py-1.5 transition-all duration-150;
+  }
+  
+  .btn-delete {
+    @apply text-rose-600 border-rose-200 hover:bg-rose-50 hover:text-rose-700 dark:border-rose-950/30 dark:text-rose-400 dark:hover:bg-rose-950/20;
+  }
+
+  .input-label {
+    @apply text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5 block;
+  }
+  
+  .journal-card {
+    @apply bg-brand-surface dark:bg-brand-surface-dark border border-brand-border/60 dark:border-brand-border-dark/60 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200;
+  }
+}
